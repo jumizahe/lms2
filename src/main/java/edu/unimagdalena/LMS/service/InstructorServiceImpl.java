@@ -5,6 +5,8 @@ import edu.unimagdalena.LMS.repository.InstructorRepository;
 import edu.unimagdalena.LMS.service.InstructorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.Optional;
@@ -32,7 +34,7 @@ public class InstructorServiceImpl implements InstructorService {
 
     @Override
     public List<Instructor> findByEmail(String email) {
-        return instructorRepository.findByEmail(email);
+        return Collections.singletonList(instructorRepository.findByEmail(email));
     }
 
     @Override

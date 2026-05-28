@@ -17,11 +17,11 @@ public class Enrollment {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "student_id")
-    private UUID studentId;
+    //@Column(name = "student_id")
+    //private UUID studentId;
 
-    @Column(name = "course_id")
-    private UUID courseId;
+    //@Column(name = "course_id")
+    //private UUID courseId;
 
     @Column(name = "status")
     private String status;

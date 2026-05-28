@@ -16,8 +16,8 @@ public class Lesson {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "course_id")
-    private UUID courseId;
+    //@Column(name = "course_id")
+    //private UUID courseId;
 
     @Column(name = "title")
     private String title;

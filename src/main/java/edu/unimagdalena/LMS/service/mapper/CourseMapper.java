@@ -1,7 +1,7 @@
 package edu.unimagdalena.LMS.service.mapper;
 
-import edu.unimagdalena.LMS.dto.CourseCreateDto;
-import edu.unimagdalena.LMS.dto.CourseDto;
+import edu.unimagdalena.LMS.api.dto.CourseCreateDto;
+import edu.unimagdalena.LMS.api.dto.CourseDto;
 import edu.unimagdalena.LMS.entity.Course;
 import java.time.Instant;
 
@@ -9,7 +9,6 @@ public class CourseMapper {
 
     public static Course toEntity(CourseCreateDto request) {
         return Course.builder()
-                .instructorId(request.instructorId())
                 .title(request.title())
                 .status(request.status())
                 .active(request.active())
@@ -21,7 +20,7 @@ public class CourseMapper {
     public static CourseDto toDto(Course course) {
         return new CourseDto(
                 course.getId(),
-                course.getInstructorId(),
+                //course.getInstructorId(),
                 course.getTitle(),
                 course.getStatus(),
                 course.getActive(),
@@ -31,7 +30,7 @@ public class CourseMapper {
     }
 
     public static void patch(Course entity, CourseCreateDto request) {
-        if (request.instructorId() != null) entity.setInstructorId(request.instructorId());
+        //if (request.instructorId() != null) entity.setInstructorId(request.instructorId());
         if (request.title() != null) entity.setTitle(request.title());
         if (request.status() != null) entity.setStatus(request.status());
         if (request.active() != null) entity.setActive(request.active());

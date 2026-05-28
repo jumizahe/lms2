@@ -17,11 +17,11 @@ public class Assessment {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "student_id")
-    private UUID studentId;
+    //@Column(name = "student_id")
+    //private UUID studentId;
 
-    @Column(name = "course_id")
-    private UUID courseId;
+    //@Column(name = "course_id")
+    //private UUID courseId;
 
     @Column(name = "type")
     private String type;

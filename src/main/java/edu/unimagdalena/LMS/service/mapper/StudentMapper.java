@@ -1,7 +1,7 @@
 package edu.unimagdalena.LMS.service.mapper;
 
-import edu.unimagdalena.LMS.dto.StudentCreateDto;
-import edu.unimagdalena.LMS.dto.StudentDto;
+import edu.unimagdalena.LMS.api.dto.StudentCreateDto;
+import edu.unimagdalena.LMS.api.dto.StudentDto;
 import edu.unimagdalena.LMS.entity.Student;
 import java.time.Instant;
 

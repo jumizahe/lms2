@@ -19,12 +19,12 @@ public class CourseController {
 
     @PostMapping
     public ResponseEntity<CourseDto> create(@Valid @RequestBody CourseCreateDto dto) {
-        return ResponseEntity.ok(new CourseDto(null, null, null, null, null, null, null));
+        return ResponseEntity.ok(new CourseDto(null, null, null, null, null, null));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<CourseDto> findById(@PathVariable UUID id) {
-        return ResponseEntity.ok(new CourseDto(null, null, null, null, null, null, null));
+        return ResponseEntity.ok(new CourseDto( null, null, null, null, null, null));
     }
 
     @GetMapping
@@ -44,7 +44,7 @@ public class CourseController {
 
     @PutMapping("/{id}")
     public ResponseEntity<CourseDto> update(@PathVariable UUID id, @Valid @RequestBody CourseCreateDto dto) {
-        return ResponseEntity.ok(new CourseDto(null, null, null, null, null, null, null));
+        return ResponseEntity.ok(new CourseDto( null, null, null, null, null, null));
     }
 
     @DeleteMapping("/{id}")

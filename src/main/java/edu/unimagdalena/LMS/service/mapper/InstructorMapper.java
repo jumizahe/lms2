@@ -1,7 +1,7 @@
 package edu.unimagdalena.LMS.service.mapper;
 
-import edu.unimagdalena.LMS.dto.InstructorCreateDto;
-import edu.unimagdalena.LMS.dto.InstructorDto;
+import edu.unimagdalena.LMS.api.dto.InstructorCreateDto;
+import edu.unimagdalena.LMS.api.dto.InstructorDto;
 import edu.unimagdalena.LMS.entity.Instructor;
 import java.time.Instant;
 
@@ -16,14 +16,14 @@ public class InstructorMapper {
                 .build();
     }
 
-    public static InstructorDto toDto(Instructor instructor) {
-        return new InstructorDto(
-                instructor.getId(),
-                instructor.getEmail(),
-                instructor.getFullName(),
-                instructor.getCreatedAt(),
-                instructor.getUpdatedAt()
-        );
+    private InstructorDto toDto(Instructor instructor) {
+        return InstructorDto.builder()
+                .id(instructor.getId())
+                .email(instructor.getEmail())
+                .fullName(instructor.getFullName())
+                .createdAt(instructor.getCreatedAt())
+                .updatedAt(instructor.getUpdatedAt())
+                .build();
     }
 
     public static void patch(Instructor entity, InstructorCreateDto request) {

@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public record CourseDto(
         UUID id,
-        UUID instructorId,
+        //UUID instructorId,
         String title,
         String status,
         Boolean active,

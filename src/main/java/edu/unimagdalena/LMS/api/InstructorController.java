@@ -2,45 +2,64 @@ package edu.unimagdalena.LMS.api;
 
 import edu.unimagdalena.LMS.api.dto.InstructorCreateDto;
 import edu.unimagdalena.LMS.api.dto.InstructorDto;
-import edu.unimagdalena.LMS.service.InstructorService;
+import edu.unimagdalena.LMS.entity.Instructor;
+import edu.unimagdalena.LMS.repository.InstructorRepository;  // ← CAMBIA
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/instructors")
 @RequiredArgsConstructor
 public class InstructorController {
-    private final InstructorService instructorService;
 
-    @PostMapping
-    public ResponseEntity<InstructorDto> create(@Valid @RequestBody InstructorCreateDto dto) {
-        // Convertir DTO a Entity, guardar, convertir a DTO
-        return ResponseEntity.ok(new InstructorDto(null, null, null, null, null));
-    }
+    private final InstructorRepository instructorRepository;  // ← Repository directo
 
-    @GetMapping("/{id}")
-    public ResponseEntity<InstructorDto> findById(@PathVariable UUID id) {
-        return ResponseEntity.ok(new InstructorDto(null, null, null, null, null));
-    }
-
+    // ✅ LISTA TODOS - FUNCIONA CON DB REAL
     @GetMapping
     public ResponseEntity<List<InstructorDto>> findAll() {
-        return ResponseEntity.ok(List.of());
+        List<Instructor> instructors = instructorRepository.findAll();
+        List<InstructorDto> dtos = instructors.stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(dtos);
     }
 
+    // ✅ POR ID
+    @GetMapping("/{id}")
+    public ResponseEntity<InstructorDto> findById(@PathVariable UUID id) {
+        return instructorRepository.findById(id)
+                .map(instructor -> ResponseEntity.ok(toDto(instructor)))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // ✅ POR EMAIL
     @GetMapping("/search/email")
     public ResponseEntity<List<InstructorDto>> findByEmail(@RequestParam String email) {
-        return ResponseEntity.ok(List.of());
+        List<Instructor> instructors = instructorRepository.findByEmailContainingIgnoreCase(email);
+        List<InstructorDto> dtos = instructors.stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(dtos);
+    }
+
+    // ✅ Mapeador
+
+
+    // Stubs temporales (borra después)
+    @PostMapping
+    public ResponseEntity<InstructorDto> create(@Valid @RequestBody InstructorCreateDto dto) {
+        return ResponseEntity.ok().build();
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<InstructorDto> update(@PathVariable UUID id, @Valid @RequestBody InstructorCreateDto dto) {
-        return ResponseEntity.ok(new InstructorDto(null, null, null, null, null));
+        return ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/{id}")

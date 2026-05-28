@@ -16,9 +16,6 @@ public class Instructor_Profile {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "instructor_id")
-    private UUID instructorId;
-
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "instructor_id")
     private Instructor instructor;

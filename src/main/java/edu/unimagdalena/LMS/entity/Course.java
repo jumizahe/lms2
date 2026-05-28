@@ -18,9 +18,6 @@ public class Course {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "instructor_id")
-    private UUID instructorId;
-
     @Column(name = "title")
     private String title;
 
