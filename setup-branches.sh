@@ -23,7 +23,7 @@ echo "==> Ultimo commit: $(git log --oneline -1)"
 # ─────────────────────────────────────────────
 # Eliminar ramas locales previas si existen
 # ─────────────────────────────────────────────
-for branch in feature/repository feature/service feature/service-mapstruct feature/controller; do
+for branch in feature/repository feature/service feature/service-mapstruct feature/controller feature/security; do
   if git show-ref --verify --quiet refs/heads/$branch; then
     echo "Eliminando rama local existente: $branch"
     git branch -D $branch
@@ -86,6 +86,17 @@ git checkout -b feature/controller
 git commit --allow-empty -m "feat(controller): full project - all layers including REST controllers"
 echo "    ✓ feature/controller creada"
 
+# ─────────────────────────────────────────────
+# feature/security  ->  Spring Security + JWT
+# ─────────────────────────────────────────────
+echo ""
+echo "==> Creando feature/security..."
+git checkout main
+git checkout -b feature/security
+
+git commit --allow-empty -m "feat(security): Spring Security + JWT authentication layer"
+echo "    ✓ feature/security creada"
+
 # Volver a main
 git checkout main
 
@@ -99,13 +110,15 @@ git push origin feature/repository
 git push origin feature/service
 git push origin feature/service-mapstruct
 git push origin feature/controller
+git push origin feature/security
 
 echo ""
 echo "============================================================"
 echo "  ¡Listo! Ramas publicadas en GitHub:"
-echo "  - main                    (proyecto completo)"
-echo "  - feature/repository      (entities + repositories)"
-echo "  - feature/service         (+ services sin mappers)"
+echo "  - main                      (proyecto completo + JWT)"
+echo "  - feature/repository        (entities + repositories)"
+echo "  - feature/service           (+ services sin mappers)"
 echo "  - feature/service-mapstruct (+ DTOs y mappers)"
-echo "  - feature/controller      (todo completo)"
+echo "  - feature/controller        (todo completo)"
+echo "  - feature/security          (Spring Security + JWT)"
 echo "============================================================"
