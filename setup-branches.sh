@@ -106,11 +106,11 @@ git checkout main
 echo ""
 echo "==> Haciendo push de todas las ramas a origin..."
 git push origin main --force-with-lease
-git push origin feature/repository
-git push origin feature/service
-git push origin feature/service-mapstruct
-git push origin feature/controller
-git push origin feature/security
+git push origin feature/repository --force
+git push origin feature/service --force
+git push origin feature/service-mapstruct --force
+git push origin feature/controller --force
+git push origin feature/security --force
 
 echo ""
 echo "============================================================"
